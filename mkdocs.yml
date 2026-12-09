@@ -35,12 +35,13 @@ theme:
 extra_css:
   - theme/extra.css
 
+# Same order as the GitBook sidebar. The pages in not_in_nav were hidden there too:
+# they are built at their old URLs and listed in llms.txt.
 nav:
   - Activeloop: index.md
   - Setup:
       - Quickstart: setup/quickstart.md
-  - Storage & Credentials: storage-and-credentials.md
-  - Models & Pricing: models-and-pricing.md
+      - Models & Pricing: models-and-pricing.md
   - User Guide:
       - Ingesting with Metadata:
           - user-guide/ingesting-with-metadata/index.md
@@ -49,13 +50,16 @@ nav:
           - user-guide/filtering-query/index.md
           - Query Syntax: user-guide/filtering-query/query-syntax.md
       - Streaming Output: user-guide/streaming-output.md
-      - Structure Output: user-guide/structure-output.md
-  - Integrating MCP: integrating-mcp.md
-  - Customizing models: customizing-models.md
   - API Reference:
       - Chat Completions: api-reference/chat-completions.md
       - Files: api-reference/files.md
       - Workspaces: api-reference/workspaces.md
+
+not_in_nav: |
+  /storage-and-credentials.md
+  /user-guide/structure-output.md
+  /integrating-mcp.md
+  /customizing-models.md
 
 markdown_extensions:
   - admonition

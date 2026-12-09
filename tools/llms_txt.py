@@ -90,5 +90,9 @@ def on_post_build(config):
         copies.append(text)
     head = [f"# {config['site_name']}", "", f"> {config['site_description']}", "",
             "Markdown versions of the pages are available by appending `.md` to page URLs.", "", "## Pages", ""]
-    (site_dir / "llms.txt").write_text("\n".join(head + entries(_nav.items, site_url)) + "\n")
+    listed = {page.file.src_uri for page in _nav.pages}
+    hidden = [f"- [{info['title']}]({site_url}{md_path(info['url'])})"
+              for src, info in _pages.items() if src not in listed]
+    other = ["", "## Other pages", ""] + hidden if hidden else []
+    (site_dir / "llms.txt").write_text("\n".join(head + entries(_nav.items, site_url) + other) + "\n")
     (site_dir / "llms-full.txt").write_text("\n\n---\n\n".join(copies))
