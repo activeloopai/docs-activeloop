@@ -1,0 +1,89 @@
+site_name: Activeloop Docs
+site_url: https://activeloopai.github.io/docs-activeloop/
+site_description: Activeloop-L0 API documentation. Agentic reasoning on your multimodal data.
+copyright: Copyright &copy; Activeloop
+
+theme:
+  name: material
+  font: false
+  logo: theme/logo-light.png
+  favicon: theme/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra_css:
+  - theme/extra.css
+
+nav:
+  - Activeloop: index.md
+  - Setup:
+      - Quickstart: setup/quickstart.md
+  - Storage & Credentials: storage-and-credentials.md
+  - Models & Pricing: models-and-pricing.md
+  - User Guide:
+      - Ingesting with Metadata:
+          - user-guide/ingesting-with-metadata/index.md
+          - Modalities: user-guide/ingesting-with-metadata/modalities.md
+      - Filtering Query:
+          - user-guide/filtering-query/index.md
+          - Query Syntax: user-guide/filtering-query/query-syntax.md
+      - Streaming Output: user-guide/streaming-output.md
+      - Structure Output: user-guide/structure-output.md
+  - Integrating MCP: integrating-mcp.md
+  - Customizing models: customizing-models.md
+  - API Reference:
+      - Chat Completions: api-reference/chat-completions.md
+      - Files: api-reference/files.md
+      - Workspaces: api-reference/workspaces.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+hooks:
+  - tools/llms_txt.py
+
+plugins:
+  - search
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
